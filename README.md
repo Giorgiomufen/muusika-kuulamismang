@@ -9,6 +9,7 @@ projector hosts, phones join with QR/code, 15 min, live leaderboard with ✓/✗
 - Only listening questions: "Mis teos see on?" (×2 per piece) and "Kes on selle teose helilooja?".
 - **Full-length pieces** in `full/*.mp3` (64 kbps mono, 46 MB total). Each question starts at a random point;
   a seek slider + play/pause lets players jump to any part. GitHub Pages serves byte ranges, so seeking streams.
+- No text or photo questions (removed 2026-11-28); `questions.js` holds only the 11 pieces.
 - Separate channels so the two games never collide: `PREFIX = "muusika20-kuula-v1-"`, MQTT topic `mk20kuula-v1/`,
   localStorage key `kuula-muusika-p2p-v1`.
 

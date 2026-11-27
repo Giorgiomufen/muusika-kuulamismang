@@ -1,7 +1,6 @@
 // Class game without backend: the host browser (projector) is the server, phones connect via PeerJS (WebRTC).
 const PREFIX = "muusika20-kuula-v1-"
 const AUDIO = Object.fromEntries(["rhapsody", "plenty", "rhythm", "barbaro", "mandarin", "fortuna", "britten", "classical", "knights", "petja", "waltz"].map((k) => [k, "full/" + k + ".mp3"]))
-const PIC_INDEX = { gershwin: 0, bartok: 1, orff: 2, britten: 3, prokofjev: 4, sostakovits: 5 }
 const root = document.getElementById("app")
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
@@ -289,10 +288,9 @@ function playerTick() {
 function nextQ() {
   if (!Q.length || qi >= Q.length) { Q = shuffle(buildPool()); qi = 0 }
   cur = Q[qi++]
-  if (cur.k === "tf") cur.opts = [{ t: TF[0], ok: cur.a === true }, { t: TF[1], ok: cur.a === false }]
-  else cur.opts = shuffle(cur.o.map((t, i) => ({ t, ok: i === 0 })))
+  cur.opts = shuffle(cur.o.map((t, i) => ({ t, ok: i === 0 })))
   phase = "answer"; sel = null
-  if (cur.k === "ear") playClip(cur.a); else audio.pause()
+  playClip(cur.a)
 }
 function playClip(k) {
   try {
@@ -323,10 +321,8 @@ function renderPlayer() {
 function renderQ() {
   const it = cur
   if (!it) return
-  let media = ""
-  if (it.k === "pic") media = `<div class="k-pic" role="img" aria-label="Portrait" style="background-position:${PIC_INDEX[it.p] * 20}% 0"></div>`
-  if (it.k === "ear") media = `<div class="k-player"><button class="k-pp" data-k="pp">${audio.paused ? "▶" : "❚❚"}</button><input type="range" id="kseek" class="k-seek" min="0" max="${Math.floor(audio.duration || 0)}" step="1" value="${Math.floor(audio.currentTime || 0)}" aria-label="Position"><span class="k-tl" id="ktl">${fmt((audio.currentTime || 0) * 1000)} / ${fmt((audio.duration || 0) * 1000)}</span></div><p class="k-hint" style="margin:-8px 0 12px">Drag the slider to listen to another part</p>`
-  const cls = it.k === "tf" ? "k-tf" : "k-opts"
+  const media = `<div class="k-player"><button class="k-pp" data-k="pp">${audio.paused ? "▶" : "❚❚"}</button><input type="range" id="kseek" class="k-seek" min="0" max="${Math.floor(audio.duration || 0)}" step="1" value="${Math.floor(audio.currentTime || 0)}" aria-label="Position"><span class="k-tl" id="ktl">${fmt((audio.currentTime || 0) * 1000)} / ${fmt((audio.duration || 0) * 1000)}</span></div><p class="k-hint" style="margin:-8px 0 12px">Drag the slider to listen to another part</p>`
+  const cls = "k-opts"
   const opts = it.opts.map((o, i) => {
     let c = ""
     if (phase !== "answer") { if (o.ok) c = "right"; else if (sel === i) c = "wrong" }
